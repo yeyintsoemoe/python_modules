@@ -11,7 +11,7 @@ class Plant:
               f"{self.age} days old")
 
 
-def main():
+def main() -> None:
     rose = Plant("rose", 25, 30)
     sunflower = Plant("Sunflower", 80, 45)
     cactus = Plant("cactus", 15, 120)
