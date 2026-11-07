@@ -19,7 +19,7 @@ class Plant:
         self.age_day += 1
 
 
-def main():
+def main() -> None:
 
     plants = [
         Plant("rose", 25, 30),

@@ -1,4 +1,4 @@
-def loop(i) -> None:
+def loop(i: int) -> None:
     if (i > 0):
         loop(i - 1)
         print(f"Day {i}")

@@ -1,10 +1,12 @@
 #! /usr/bin/env python3
 
 class Plant:
-    def __init__(self, name: str, height: float, age_day: int) -> None:
+    def __init__(self, name: str, height: float, age_day: int,
+                 growth_rate: float = 0.8) -> None:
         self._name = name.capitalize()
         self._height = 0.0
         self._age_day = 0
+        self._growth_rate = growth_rate
         if (height < 0):
             print(f"{self._name}: Error, "
                   f"height can't be negative")
@@ -20,6 +22,9 @@ class Plant:
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, "
               f"{self._age_day} days old")
+
+    def grow(self) -> None:
+        self._height = round(self._height + self._growth_rate, 1)
 
     def age(self) -> None:
         self._age_day += 1

@@ -23,12 +23,13 @@ def main() -> None:
     plant1 = Plant("rose", 25, 30)
     print("=== Garden Plant Growth ===")
     plant1.show()
+    initial = plant1.height
     for day in range(1, 8):
         print(f"=== Day {day} ===")
         plant1.grow()
         plant1.age()
         plant1.show()
-    print(f"Growth this week: {round(plant1.growth_rate * 7, 1)}cm")
+    print(f"Growth this week: {round(plant1.height - initial, 1)}cm")
 
 
 if __name__ == "__main__":
