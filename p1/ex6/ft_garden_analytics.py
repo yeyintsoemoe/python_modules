@@ -1,8 +1,28 @@
 #! /usr/bin/env python3
 
 class Plant:
+    class Stats:
+        def __init__(self) -> None:
+            self._grow = 0
+            self._age = 0
+            self._show = 0
+
+        def add_grow(self) -> None:
+            self._grow += 1
+
+        def add_age(self) -> None:
+            self._age += 1
+
+        def add_show(self) -> None:
+            self._show += 1
+
+        def display_stats(self) -> None:
+            print(f"Stats: {self._grow} grow, {self._age} age, "
+                  f"{self._show} show")
+
     def __init__(self, name: str, height: float, age_day: int,
                  growth_rate: float = 0.8) -> None:
+        self._stats = Plant.Stats()
         self._name = name.capitalize()
         self._height = 0.0
         self._age_day = 0
@@ -18,13 +38,16 @@ class Plant:
             self._age_day = age_day
 
     def show(self) -> None:
+        self._stats.add_show()
         print(f"{self._name}: {self._height:.1f}cm, "
               f"{self._age_day} days old")
 
     def age(self) -> None:
+        self._stats.add_age()
         self._age_day += 1
 
     def grow(self) -> None:
+        self._stats.add_grow()
         self._height = round(self._height + self._growth_rate, 1)
 
     def set_height(self, new_height: float) -> None:
@@ -79,6 +102,18 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    class TreeStats(Plant.Stats):
+        def __init__(self) -> None:
+            super().__init__()
+            self._shade = 0
+
+        def add_shade(self) -> None:
+            self._shade += 1
+
+        def display_stats(self) -> None:
+            super().display_stats()
+            print(f"{self._shade} shade")
+
     def __init__(self, name: str, height: float, age_day: int,
                  trunk_diameter: float, growth_rate: float = 0.8) -> None:
         super().__init__(name, height, age_day, growth_rate)
@@ -112,3 +147,26 @@ class Vegetable(Plant):
     def grow(self) -> None:
         super().grow()
         self._nutritional_value += 1
+
+
+class Seed(Flower):
+    def __init__(self, name: str, height: float, age_day: int,
+                 color: str) -> None:
+        super().__init__(name, height, age_day, color)
+
+
+def main() -> None:
+    print("=== Garden statictics ===")
+    print("=== Check year-old")
+    print(f"Is 30 days more than a year? -> {Plant.age_check(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.age_check(400)}\n")
+
+    print("=== Flower")
+    rose = Flower("rose", 15, 10, "red")
+    rose.show()
+    print("[statistics for Rose]")
+    rose.
+
+
+if __name__ == "__main__":
+    main()
