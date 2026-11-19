@@ -38,5 +38,6 @@ def main() -> None:
     test_error_types()
     print("All error types tested successfully!")
 
+
 if __name__ == "__main__":
     main()
