@@ -1,36 +1,33 @@
 #! /usr/bin/env python3
 
-def input_temperature(temp_str: str) -> None:
-    try:
-        temp = int(temp_str)
-        if (temp > 40):
-            raise ValueError(f"{temp}\u00b0C is too hot for plants"
-                             f" (max 40\u00b0C)")
-        elif (temp < 0):
-            raise ValueError(f"{temp}\u00b0C is too cold for plants"
-                             f" (min 0\u00b0C)")
-    except ValueError as e:
-        print(f"Caught input_temperature error: {e}")
-    else:
-        print(f"Temperature is now {temp}\u00b0C")
+def input_temperature(temp_str: str) -> int:
+
+    temp = int(temp_str)
+    if (temp > 40):
+        raise ValueError(f"{temp}\u00b0C is too hot for plants"
+                         f" (max 40\u00b0C)")
+    elif (temp < 0):
+        raise ValueError(f"{temp}\u00b0C is too cold for plants"
+                         f" (min 0\u00b0C)")
+    return temp
 
 
 def test_temperature() -> None:
-    print("Input data is 25")
-    input_temperature("25")
+    for temp_str in ("25", "abc", "100", "-50"):
+        print(f"Input data is '{temp_str}'")
+        try:
+            temp = input_temperature(temp_str)
+        except ValueError as e:
+            print(f"Caught input_temperature error: {e}")
+        else:
+            print(f"Temperature is now {temp}\u00b0C")
+        print()
 
-    print("Input data is \'abc\'")
-    input_temperature("abc")
-
-    print("Input data is 100")
-    input_temperature("100")
-
-    print("Input data is -50")
-    input_temperature("-50")
     print("All tests completed - program didn't crash!")
 
 
 def main() -> None:
+    print("=== Garden Temperature Checker ===\n")
     test_temperature()
 
 

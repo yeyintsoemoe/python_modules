@@ -1,22 +1,29 @@
 #! /usr/bin/env python3
 
-def input_temperature(temp_str: str) -> None:
+def input_temperature(temp_str: str) -> int:
+    return (int(temp_str))
+
+
+def test_temperature() -> None:
+    print("Input data is 25")
+    temp_str = "25"
+
     try:
-        temp = int(temp_str)
+        temp = input_temperature(temp_str)
     except ValueError:
         print(f"Caught input_temperature error: invalid literal for int() "
               f"with base 10: {temp_str}")
     else:
         print(f"Temperature is now {temp}\u00b0C")
 
-
-def test_temperature() -> None:
-    print("Input data is 25")
-    input_temperature("25")
-
     print("Input data is \'abc\'")
-    input_temperature("abc")
-
+    try:
+        input_temperature("abc")
+    except ValueError:
+        print(f"Caught input_temperature error: invalid literal for int() "
+              f"with base 10: {temp_str}")
+    else:
+        print(f"Temperature is now {temp}\u00b0C")
     print("All tests completed - program didn't crash!")
 
 
